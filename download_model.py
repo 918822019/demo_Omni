@@ -16,7 +16,7 @@ os.environ["OMNI_MODEL_ID"] = "Qwen/Qwen2.5-Omni-3B"
 os.environ["USE_FLASH_ATTN"] = "true"
 
 try:
-    from modelscope import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
+    from transformers import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
 
     model_id = "Qwen/Qwen2.5-Omni-3B"
 

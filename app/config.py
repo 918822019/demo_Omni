@@ -19,18 +19,21 @@ def get_omni_model():
     global _model, _processor
     if _model is None:
         try:
-            from modelscope import (
+            from transformers import (
                 Qwen2_5OmniForConditionalGeneration,
                 Qwen2_5OmniProcessor,
             )
 
             attn = "flash_attention_2" if USE_FLASH_ATTN else "eager"
             _model = Qwen2_5OmniForConditionalGeneration.from_pretrained(
-                OMNI_MODEL_ID, torch_dtype="auto", device_map="auto", attn_implementation=attn
+                OMNI_MODEL_ID,
+                torch_dtype="auto",
+                device_map="auto",
+                attn_implementation=attn,
             )
             _processor = Qwen2_5OmniProcessor.from_pretrained(OMNI_MODEL_ID)
         except ImportError as e:
             raise ImportError(
-                "modelscope not installed. Please run: pip install modelscope torch"
+                "transformers not installed or version too low. Please run: pip install 'transformers>=4.51'"
             ) from e
     return _model, _processor
