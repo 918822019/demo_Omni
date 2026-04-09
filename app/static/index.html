@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omni Emotion Console</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="layout">
+      <header class="hero">
+        <p class="eyebrow">Qwen-Omni Emotion Studio</p>
+        <h1>实时情绪识别控制台</h1>
+        <p class="sub">摄像头 + 麦克风采集，实时调用 /v1/realtime/analyze 并展示标签与置信度。</p>
+      </header>
+
+      <section class="panel controls">
+        <div class="row">
+          <label class="label" for="scenario">场景</label>
+          <select id="scenario">
+            <option value="interview">interview</option>
+            <option value="learning">learning</option>
+            <option value="customer_service">customer_service</option>
+            <option value="hri">hri</option>
+            <option value="custom">custom</option>
+          </select>
+        </div>
+        <div class="buttons">
+          <button id="initBtn" class="btn primary">初始化设备</button>
+          <button id="createSessionBtn" class="btn">创建会话</button>
+          <button id="analyzeBtn" class="btn accent">分析当前窗口</button>
+        </div>
+        <p id="status" class="status">状态：待初始化</p>
+      </section>
+
+      <section class="panel stage">
+        <div class="video-wrap">
+          <video id="preview" autoplay playsinline muted></video>
+          <canvas id="frameCanvas" width="640" height="360" hidden></canvas>
+          <div class="chip" id="camChip">Camera: Off</div>
+          <div class="chip mic" id="micChip">Mic: Off</div>
+        </div>
+
+        <div class="result">
+          <h2>识别结果</h2>
+          <div class="metric">
+            <span>Session ID</span>
+            <strong id="sessionId">-</strong>
+          </div>
+          <div class="metric">
+            <span>Emotion</span>
+            <strong id="emotion">-</strong>
+          </div>
+          <div class="metric">
+            <span>Confidence</span>
+            <strong id="confidence">-</strong>
+          </div>
+          <div class="metric">
+            <span>VAD</span>
+            <strong id="vad">-</strong>
+          </div>
+          <div class="metric">
+            <span>Trend</span>
+            <strong id="trend">-</strong>
+          </div>
+          <pre id="raw" class="raw">等待结果...</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

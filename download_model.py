@@ -12,13 +12,13 @@ print("🔄 开始下载 Qwen2.5-Omni 模型...")
 print("=" * 60)
 
 # 设置环境变量
-os.environ["OMNI_MODEL_ID"] = "Qwen/Qwen2.5-Omni-7B"
+os.environ["OMNI_MODEL_ID"] = "Qwen/Qwen2.5-Omni-3B"
 os.environ["USE_FLASH_ATTN"] = "true"
 
 try:
     from modelscope import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
 
-    model_id = "Qwen/Qwen2.5-Omni-7B"
+    model_id = "Qwen/Qwen2.5-Omni-3B"
 
     print(f"\n📦 正在从 ModelScope 下载模型: {model_id}")
     print("   （第一次运行会比较慢，请耐心等待...）\n")
@@ -28,7 +28,6 @@ try:
         model_id,
         torch_dtype="auto",
         device_map="auto",
-        attn_implementation="flash_attention_2",
     )
 
     # 下载处理器

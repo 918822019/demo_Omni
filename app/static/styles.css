@@ -1,0 +1,219 @@
+:root {
+  --bg: #081013;
+  --panel: #102028;
+  --panel-2: #0d1a20;
+  --line: #2d4752;
+  --text: #eaf6f4;
+  --muted: #9eb9b6;
+  --brand: #3ad6b8;
+  --accent: #f5b841;
+  --danger: #ef6464;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 15% 10%, #123440 0, transparent 35%),
+    radial-gradient(circle at 95% 80%, #33220d 0, transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 92vw);
+  margin: 24px auto 40px;
+  display: grid;
+  gap: 18px;
+}
+
+.hero h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  letter-spacing: 0.01em;
+}
+
+.eyebrow {
+  color: var(--brand);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.label {
+  min-width: 42px;
+  color: var(--muted);
+}
+
+select,
+button {
+  font: inherit;
+}
+
+select {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: #142730;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: #6a8c95;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  border-color: #2c7f72;
+}
+
+.btn.accent {
+  background: linear-gradient(135deg, #2d7c6d, #31614f);
+  border-color: #5cc8a8;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stage {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.video-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #03090d;
+  min-height: 320px;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(18, 35, 41, 0.86);
+  color: var(--brand);
+  border: 1px solid #28675b;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.chip.mic {
+  left: auto;
+  right: 10px;
+  color: var(--accent);
+  border-color: #8f6b2e;
+}
+
+.result h2 {
+  margin: 0 0 12px;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #2d4650;
+  padding: 9px 0;
+  gap: 16px;
+}
+
+.metric span {
+  color: var(--muted);
+}
+
+.metric strong {
+  text-transform: none;
+}
+
+.raw {
+  margin: 14px 0 0;
+  background: #0a151a;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  max-height: 180px;
+  overflow: auto;
+  color: #c2d5d3;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+}
